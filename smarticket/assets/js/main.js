@@ -149,14 +149,7 @@
   const nav = $('#mainNav');
   const navToggle = $('#navToggle');
 
-  const lightStart = $('#numbers');
-  const onScrollHeader = () => {
-    // read layout first, then write classes (no forced reflow)
-    const onLight = lightStart ? lightStart.getBoundingClientRect().top <= header.offsetHeight : false;
-    header.classList.toggle('is-scrolled', window.scrollY > 24);
-    // light logo/palette once the header sits over the light sections
-    header.classList.toggle('on-light', onLight);
-  };
+  const onScrollHeader = () => header.classList.toggle('is-scrolled', window.scrollY > 24);
   window.addEventListener('scroll', onScrollHeader, { passive: true });
   onScrollHeader();
 

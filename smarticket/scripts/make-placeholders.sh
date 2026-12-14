@@ -5,7 +5,7 @@ set -euo pipefail
 mkdir -p raw
 D=8
 ffmpeg -y -hide_banner -loglevel error -f lavfi \
-  -i "life=s=320x180:mold=10:rate=30:ratio=0.12:death_color=#070B14:life_color=#EF4444:mold_color=#7C2D12,scale=1920:1080:flags=neighbor,gblur=sigma=1.5" \
+  -i "life=s=320x180:mold=10:rate=30:ratio=0.12:death_color=#070B14:life_color=#A07AB8:mold_color=#3A1A43,scale=1920:1080:flags=neighbor,gblur=sigma=1.5" \
   -t $D -pix_fmt yuv420p raw/scene1_chaos.mp4
 ffmpeg -y -hide_banner -loglevel error -f lavfi \
   -i "mandelbrot=s=1920x1080:rate=30:end_scale=0.02,format=gray,lutrgb=r=val*0.15:g=val*0.7:b=val" \
