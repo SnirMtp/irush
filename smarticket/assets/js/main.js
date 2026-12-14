@@ -154,7 +154,7 @@
     // read layout first, then write classes (no forced reflow)
     const onLight = lightStart ? lightStart.getBoundingClientRect().top <= header.offsetHeight : false;
     header.classList.toggle('is-scrolled', window.scrollY > 24);
-    // variant A: light logo/palette once the header sits over the light sections
+    // light logo/palette once the header sits over the light sections
     header.classList.toggle('on-light', onLight);
   };
   window.addEventListener('scroll', onScrollHeader, { passive: true });
@@ -410,7 +410,7 @@
       .fromTo('.s3-title', { autoAlpha: 0, y: 70, scale: 0.94 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.2 }, 0.06)
       .fromTo('.s3-sub', { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.16 }, 0.2)
       .fromTo('.s3-cta', { autoAlpha: 0, y: 30, scale: 0.9 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.14 }, 0.3)
-      // variant A: the screen "lights up" towards the light part of the page (hidden by CSS in variant B)
+      // the screen "lights up" towards the light part of the page
       .fromTo('.scene__bloom', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, ease: 'power1.in' }, 0.7)
       .to({}, { duration: 0.56 }, 0.44); // hold until the pin releases
 

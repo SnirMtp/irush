@@ -9,7 +9,7 @@
   --brand-gray: #58585A;
   --light-bg: #F7F4FA;
 
-  /* ---- Dark palette ("purple night") – default, and the story scenes in variant A ---- */
+  /* ---- Dark palette ("purple night") – story scenes, header over them, footer ---- */
   --bg-rgb: 13, 9, 18;
   --card-rgb: 30, 19, 40;
   --mute-rgb: 190, 170, 205;
@@ -38,17 +38,17 @@
 /* derived tokens are recomputed in every themed scope */
 :root,
 .theme-light,
-[data-variant="a"] main > .section,
-[data-variant="a"] .site-header.on-light {
+main > .section,
+.site-header.on-light {
   --card: rgba(var(--card-rgb), 0.7);
   --line: rgba(var(--mute-rgb), 0.14);
   --line-strong: rgba(var(--mute-rgb), 0.26);
 }
 
-/* ---- Light palette – variant A, from the numbers section onwards ---- */
+/* ---- Light palette – from the numbers section onwards ---- */
 .theme-light,
-[data-variant="a"] main > .section,
-[data-variant="a"] .site-header.on-light {
+main > .section,
+.site-header.on-light {
   --bg-rgb: 247, 244, 250;
   --card-rgb: 255, 255, 255;
   --mute-rgb: 88, 50, 110;
@@ -70,8 +70,8 @@
   --grad: linear-gradient(135deg, #6D1E7E 0%, #9B3FB4 100%);
   color: var(--text);
 }
-[data-variant="a"] main > .section { background-color: var(--bg); }
-[data-variant="a"] main > .section .glass-card { --card: rgba(255, 255, 255, .86); }
+main > .section { background-color: var(--bg); }
+main > .section .glass-card { --card: rgba(255, 255, 255, .86); }
 
 :root {
   --font-head: 'Heebo', system-ui, sans-serif;
@@ -260,8 +260,8 @@ ul { margin: 0; padding: 0; list-style: none; }
 .brand { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; }
 .brand__logo { display: block; height: 52px; width: auto; }
 .brand__logo--light { display: none; }
-[data-variant="a"] .site-header.on-light .brand__logo--dark { display: none; }
-[data-variant="a"] .site-header.on-light .brand__logo--light { display: block; }
+.site-header.on-light .brand__logo--dark { display: none; }
+.site-header.on-light .brand__logo--light { display: block; }
 .brand--footer .brand__logo { height: 84px; }
 
 .main-nav ul { display: flex; gap: 6px; }
@@ -368,7 +368,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   opacity: .45;
 }
 
-/* variant A – scene 3 "lights up" into the light part of the page */
+/* scene 3 "lights up" into the light part of the page */
 .scene__bloom {
   position: absolute;
   inset: 0;
@@ -380,7 +380,6 @@ ul { margin: 0; padding: 0; list-style: none; }
     radial-gradient(ellipse 80% 50% at 50% 100%, var(--light-bg) 0%, rgba(247, 244, 250, .55) 45%, rgba(247, 244, 250, 0) 75%),
     linear-gradient(to bottom, rgba(247, 244, 250, 0) 55%, var(--light-bg) 100%);
 }
-[data-variant="b"] .scene__bloom { display: none; }
 
 /* readability overlay + seamless edges between scenes */
 .scene__shade {
