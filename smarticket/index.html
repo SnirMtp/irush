@@ -179,134 +179,275 @@
           <span class="eyebrow">ניסיון שמדבר בעד עצמו</span>
           <h2 class="section__title" id="numbers-title">SmarTicket במספרים</h2>
         </header>
-        <div class="stats">
-          <div class="stat reveal">
-            <div class="stat__value"><span class="counter" data-target="20">0</span><span class="stat__plus">+</span></div>
-            <p class="stat__label">שנות פעילות וניסיון מוכח</p>
-          </div>
-          <div class="stat reveal">
-            <div class="stat__value"><span class="counter" data-target="350">0</span><span class="stat__plus">+</span></div>
-            <p class="stat__label">ארגונים ולקוחות מרוצים</p>
-          </div>
-          <div class="stat reveal">
-            <div class="stat__value"><span class="counter" data-target="145000">0</span><span class="stat__plus">+</span></div>
-            <p class="stat__label">אירועים מנוהלים בשנה</p>
-          </div>
-          <div class="stat reveal">
-            <div class="stat__value"><span class="counter" data-target="25000000">0</span><span class="stat__plus">+</span></div>
-            <p class="stat__label">כרטיסים בשנה</p>
-          </div>
+        <div class="ticket-stats">
+          <article class="ticket-stat reveal">
+            <div class="ticket-stat__main">
+              <span class="ticket-stat__kicker">SmarTicket · 01</span>
+              <div class="stat__value"><span class="counter" data-target="25000000">0</span><span class="stat__plus">+</span></div>
+              <p class="stat__label">כרטיסים בשנה</p>
+            </div>
+            <div class="ticket-stat__stub" aria-hidden="true">
+              <span class="ticket-stat__serial">No. 2500-0000</span>
+              <span class="ticket-stat__barcode"></span>
+            </div>
+          </article>
+          <article class="ticket-stat reveal">
+            <div class="ticket-stat__main">
+              <span class="ticket-stat__kicker">SmarTicket · 02</span>
+              <div class="stat__value"><span class="counter" data-target="145000">0</span><span class="stat__plus">+</span></div>
+              <p class="stat__label">אירועים מנוהלים בשנה</p>
+            </div>
+            <div class="ticket-stat__stub" aria-hidden="true">
+              <span class="ticket-stat__serial">No. 1450-0002</span>
+              <span class="ticket-stat__barcode"></span>
+            </div>
+          </article>
+          <article class="ticket-stat reveal">
+            <div class="ticket-stat__main">
+              <span class="ticket-stat__kicker">SmarTicket · 03</span>
+              <div class="stat__value"><span class="counter" data-target="350">0</span><span class="stat__plus">+</span></div>
+              <p class="stat__label">ארגונים ולקוחות מרוצים</p>
+            </div>
+            <div class="ticket-stat__stub" aria-hidden="true">
+              <span class="ticket-stat__serial">No. 0350-0003</span>
+              <span class="ticket-stat__barcode"></span>
+            </div>
+          </article>
+          <article class="ticket-stat reveal">
+            <div class="ticket-stat__main">
+              <span class="ticket-stat__kicker">SmarTicket · 04</span>
+              <div class="stat__value"><span class="counter" data-target="20">0</span><span class="stat__plus">+</span></div>
+              <p class="stat__label">שנות פעילות וניסיון מוכח</p>
+            </div>
+            <div class="ticket-stat__stub" aria-hidden="true">
+              <span class="ticket-stat__serial">No. 0020-0004</span>
+              <span class="ticket-stat__barcode"></span>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- ============ CLIENTS ============ -->
     <section class="section clients" id="clients" aria-labelledby="clients-title">
       <div class="container">
         <header class="section__head reveal">
           <h2 class="section__title" id="clients-title">תראו מי כבר סומכים עלינו</h2>
         </header>
       </div>
-      <div class="ticker reveal" aria-label="לקוחות SmarTicket">
-        <ul class="ticker__track">
-          <li class="client-logo"><span class="client-logo__mark">מי</span>מוזיאון ישראל ירושלים</li>
-          <li class="client-logo"><span class="client-logo__mark">תב</span>תיאטרון באר שבע</li>
-          <li class="client-logo"><span class="client-logo__mark">את</span>אוניברסיטת תל אביב</li>
-          <li class="client-logo"><span class="client-logo__mark">תצ</span>תיאטרון הצפון</li>
-          <li class="client-logo"><span class="client-logo__mark">אנו</span>אנו - מוזיאון העם היהודי</li>
-          <li class="client-logo"><span class="client-logo__mark">קב</span>קומדי בר</li>
-          <li class="client-logo"><span class="client-logo__mark">ער</span>עיריית רעננה</li>
-          <li class="client-logo"><span class="client-logo__mark">כב</span>כיוונים באר שבע</li>
-        </ul>
+      <div class="tickers reveal" aria-label="לקוחות SmarTicket">
+        <div class="ticker">
+          <ul class="ticker__track">
+            <li class="client-logo"><span class="client-logo__mark">מי</span>מוזיאון ישראל ירושלים</li>
+            <li class="client-logo"><span class="client-logo__mark">תב</span>תיאטרון באר שבע</li>
+            <li class="client-logo"><span class="client-logo__mark">את</span>אוניברסיטת תל אביב</li>
+            <li class="client-logo"><span class="client-logo__mark">תצ</span>תיאטרון הצפון</li>
+          </ul>
+        </div>
+        <div class="ticker ticker--reverse">
+          <ul class="ticker__track">
+            <li class="client-logo"><span class="client-logo__mark">אנו</span>אנו - מוזיאון העם היהודי</li>
+            <li class="client-logo"><span class="client-logo__mark">קב</span>קומדי בר</li>
+            <li class="client-logo"><span class="client-logo__mark">ער</span>עיריית רעננה</li>
+            <li class="client-logo"><span class="client-logo__mark">כב</span>כיוונים באר שבע</li>
+          </ul>
+        </div>
       </div>
     </section>
 
-    <!-- ============ INDUSTRIES ============ -->
     <section class="section industries" id="industries" aria-labelledby="industries-title">
       <div class="container">
         <header class="section__head reveal">
           <span class="eyebrow">ענפים</span>
           <h2 class="section__title" id="industries-title">פתרון ייעודי לכל ענף</h2>
-          <p class="section__sub">מערכת אחת, מותאמת בדיוק לאופן שבו הארגון שלך מוכר, מנהל ומקבל קהל.</p>
+          <p class="section__sub">בחרו את הענף שלכם וראו איך המערכת עובדת אצלכם.</p>
         </header>
 
-        <div class="industry-grid">
-          <article class="glass-card industry-card reveal" tabindex="0">
-            <span class="industry-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M4 4h16v5a8 8 0 0 1-16 0z"/><path d="M8.5 8.5h.01M15.5 8.5h.01"/><path d="M9 12.5a4 4 0 0 0 6 0"/></svg>
-            </span>
-            <h3>תיאטראות והיכלי תרבות</h3>
-            <p>ניהול מנויים, מפות הושבה ומופעים.</p>
-          </article>
-          <article class="glass-card industry-card reveal" tabindex="0">
-            <span class="industry-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M3 21h18M4 10h16M12 3l9 5H3z"/><path d="M6 10v8M10 10v8M14 10v8M18 10v8"/></svg>
-            </span>
-            <h3>מוזיאונים ומרכזי מבקרים</h3>
-            <p>כרטוס לפי שעות, קבוצות ומדריכים.</p>
-          </article>
-          <article class="glass-card industry-card reveal" tabindex="0">
-            <span class="industry-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M3 21h18"/><rect x="5" y="9" width="6" height="12"/><rect x="13" y="3" width="6" height="18"/><path d="M7.5 12h1M7.5 15h1M15.5 6h1M15.5 9h1M15.5 12h1M15.5 15h1"/></svg>
-            </span>
-            <h3>גופים מוניציפאליים</h3>
-            <p>מערכת מטרייה עירונית רב-מחלקתית עם הרשאות.</p>
-          </article>
-          <article class="glass-card industry-card reveal" tabindex="0">
-            <span class="industry-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><circle cx="12" cy="10" r="7"/><path d="M12 3v14M5 10h14M7 5l10 10M17 5 7 15"/><path d="M9 21h6M12 17v4"/></svg>
-            </span>
-            <h3>אטרקציות ופנאי</h3>
-            <p>פארקים, גני חיות וניהול זמינות ומבצעים.</p>
-          </article>
-          <article class="glass-card industry-card reveal" tabindex="0">
-            <span class="industry-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m12 7 4 3-1.5 4.5h-5L8 10z"/><path d="M12 3v4M16 10l4.5-1.5M14.5 14.5l2.5 4M9.5 14.5 7 18.5M8 10 3.5 8.5"/></svg>
-            </span>
-            <h3>אירועי ספורט</h3>
-            <p>מכירת מנויים, סריקה מהירה ודוחות לאצטדיונים ואולמות.</p>
-          </article>
-          <article class="glass-card industry-card reveal" tabindex="0">
-            <span class="industry-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-            </span>
-            <h3>פסטיבלים ואירועים</h3>
-            <p>ניהול התניות, עומסים ובקרת כניסה בזמן אמת.</p>
-          </article>
+        <div class="sectors reveal">
+          <div class="sector-tabs" role="tablist" aria-label="ענפים">
+            <button class="sector-tab" role="tab" id="tab-theater" aria-controls="panel-theater" aria-selected="true" tabindex="0">
+              <span class="sector-tab__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h16v5a8 8 0 0 1-16 0z"/><path d="M8.5 8.5h.01M15.5 8.5h.01"/><path d="M9 12.5a4 4 0 0 0 6 0"/></svg></span>
+              <span class="sector-tab__label">תיאטראות והיכלי תרבות</span>
+            </button>
+            <button class="sector-tab" role="tab" id="tab-museum" aria-controls="panel-museum" aria-selected="false" tabindex="-1">
+              <span class="sector-tab__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21h18M4 10h16M12 3l9 5H3z"/><path d="M6 10v8M10 10v8M14 10v8M18 10v8"/></svg></span>
+              <span class="sector-tab__label">מוזיאונים ומרכזי מבקרים</span>
+            </button>
+            <button class="sector-tab" role="tab" id="tab-municipal" aria-controls="panel-municipal" aria-selected="false" tabindex="-1">
+              <span class="sector-tab__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21h18"/><rect x="5" y="9" width="6" height="12"/><rect x="13" y="3" width="6" height="18"/><path d="M7.5 12h1M7.5 15h1M15.5 6h1M15.5 9h1M15.5 12h1M15.5 15h1"/></svg></span>
+              <span class="sector-tab__label">גופים מוניציפאליים</span>
+            </button>
+            <button class="sector-tab" role="tab" id="tab-attractions" aria-controls="panel-attractions" aria-selected="false" tabindex="-1">
+              <span class="sector-tab__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="10" r="7"/><path d="M12 3v14M5 10h14M7 5l10 10M17 5 7 15"/><path d="M9 21h6M12 17v4"/></svg></span>
+              <span class="sector-tab__label">אטרקציות ופנאי</span>
+            </button>
+            <button class="sector-tab" role="tab" id="tab-sport" aria-controls="panel-sport" aria-selected="false" tabindex="-1">
+              <span class="sector-tab__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m12 7 4 3-1.5 4.5h-5L8 10z"/><path d="M12 3v4M16 10l4.5-1.5M14.5 14.5l2.5 4M9.5 14.5 7 18.5M8 10 3.5 8.5"/></svg></span>
+              <span class="sector-tab__label">אירועי ספורט</span>
+            </button>
+            <button class="sector-tab" role="tab" id="tab-festival" aria-controls="panel-festival" aria-selected="false" tabindex="-1">
+              <span class="sector-tab__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>
+              <span class="sector-tab__label">פסטיבלים ואירועים</span>
+            </button>
+          </div>
+          <div class="sector-panels">
+          <div class="sector-panel" role="tabpanel" id="panel-theater" aria-labelledby="tab-theater" tabindex="0">
+            <div class="sector-panel__text">
+              <h3>תיאטראות והיכלי תרבות</h3>
+              <p>ניהול מנויים, מפות הושבה ומופעים.</p>
+              <ul class="sector-panel__list"><li>ניהול מנויים</li><li>מפות הושבה</li><li>ניהול מופעים</li></ul>
+              <p class="sector-panel__clients"><span>לקוחות מהענף:</span> תיאטרון באר שבע · תיאטרון הצפון</p>
+            </div>
+            <div class="mock mock--theater" aria-hidden="true">
+              <span class="mock__chip">הדגמה</span>
+              <div class="mock__bar"><b>ערב בכורה · אולם ראשי</b><span>20:30</span></div>
+                <div class="m-seats"><div class="m-seats__stage">במה</div><div class="m-seats__row"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="m-seats__row"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="m-seats__row"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="m-seats__row"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="m-seats__row"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="m-seats__row"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="m-seats__row"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+                <div class="mock__foot"><span><i class="dot dot--sold"></i>נמכר</span><span><i class="dot dot--sub"></i>מנוי</span><span><i class="dot"></i>פנוי</span></div>
+            </div>
+          </div>
+          <div class="sector-panel" role="tabpanel" id="panel-museum" aria-labelledby="tab-museum" tabindex="0" hidden>
+            <div class="sector-panel__text">
+              <h3>מוזיאונים ומרכזי מבקרים</h3>
+              <p>כרטוס לפי שעות, קבוצות ומדריכים.</p>
+              <ul class="sector-panel__list"><li>כרטוס לפי שעות</li><li>ניהול קבוצות</li><li>שיבוץ מדריכים</li></ul>
+              <p class="sector-panel__clients"><span>לקוחות מהענף:</span> מוזיאון ישראל ירושלים · אנו - מוזיאון העם היהודי</p>
+            </div>
+            <div class="mock mock--museum" aria-hidden="true">
+              <span class="mock__chip">הדגמה</span>
+              <div class="mock__bar"><b>כניסות לפי שעה · היום</b><span>א׳</span></div>
+                <ul class="m-slots">
+                  <li><time>10:00</time><span class="m-slots__bar" style="--v:.45"></span><em>פנוי</em></li>
+                  <li><time>11:00</time><span class="m-slots__bar" style="--v:.8"></span><em class="tag">קבוצה + מדריך</em></li>
+                  <li><time>12:00</time><span class="m-slots__bar" style="--v:1"></span><em class="tag tag--full">מלא</em></li>
+                  <li><time>13:00</time><span class="m-slots__bar" style="--v:.6"></span><em>פנוי</em></li>
+                  <li><time>14:00</time><span class="m-slots__bar" style="--v:.3"></span><em class="tag">קבוצה + מדריך</em></li>
+                </ul>
+            </div>
+          </div>
+          <div class="sector-panel" role="tabpanel" id="panel-municipal" aria-labelledby="tab-municipal" tabindex="0" hidden>
+            <div class="sector-panel__text">
+              <h3>גופים מוניציפאליים</h3>
+              <p>מערכת מטרייה עירונית רב-מחלקתית עם הרשאות.</p>
+              <ul class="sector-panel__list"><li>מערכת מטרייה עירונית</li><li>עבודה רב-מחלקתית</li><li>ניהול הרשאות</li></ul>
+              <p class="sector-panel__clients"><span>לקוחות מהענף:</span> עיריית רעננה · כיוונים באר שבע</p>
+            </div>
+            <div class="mock mock--municipal" aria-hidden="true">
+              <span class="mock__chip">הדגמה</span>
+              <div class="mock__bar"><b>מבנה ארגוני והרשאות</b><span>עירייה</span></div>
+                <div class="m-tree">
+                  <div class="m-tree__root">הרשות</div>
+                  <div class="m-tree__kids">
+                    <div class="m-tree__node">תרבות<span class="tag">עריכה</span></div>
+                    <div class="m-tree__node">ספורט<span class="tag">צפייה</span></div>
+                    <div class="m-tree__node">קהילה<span class="tag">עריכה</span></div>
+                    <div class="m-tree__node">נוער<span class="tag">דוחות</span></div>
+                  </div>
+                </div>
+            </div>
+          </div>
+          <div class="sector-panel" role="tabpanel" id="panel-attractions" aria-labelledby="tab-attractions" tabindex="0" hidden>
+            <div class="sector-panel__text">
+              <h3>אטרקציות ופנאי</h3>
+              <p>פארקים, גני חיות וניהול זמינות ומבצעים.</p>
+              <ul class="sector-panel__list"><li>פארקים וגני חיות</li><li>ניהול זמינות</li><li>ניהול מבצעים</li></ul>
+            </div>
+            <div class="mock mock--attractions" aria-hidden="true">
+              <span class="mock__chip">הדגמה</span>
+              <div class="mock__bar"><b>זמינות השבוע</b><span class="tag">מבצע פעיל</span></div>
+                <div class="m-week">
+                  <div><span>א׳</span><i style="--v:.35"></i></div><div><span>ב׳</span><i style="--v:.5"></i></div><div><span>ג׳</span><i style="--v:.42"></i></div>
+                  <div><span>ד׳</span><i style="--v:.6"></i></div><div><span>ה׳</span><i style="--v:.85"></i></div><div><span>ו׳</span><i style="--v:1"></i></div><div><span>ש׳</span><i style="--v:.95"></i></div>
+                </div>
+            </div>
+          </div>
+          <div class="sector-panel" role="tabpanel" id="panel-sport" aria-labelledby="tab-sport" tabindex="0" hidden>
+            <div class="sector-panel__text">
+              <h3>אירועי ספורט</h3>
+              <p>מכירת מנויים, סריקה מהירה ודוחות לאצטדיונים ואולמות.</p>
+              <ul class="sector-panel__list"><li>מכירת מנויים</li><li>סריקה מהירה בכניסה</li><li>דוחות לאצטדיונים ואולמות</li></ul>
+            </div>
+            <div class="mock mock--sport" aria-hidden="true">
+              <span class="mock__chip">הדגמה</span>
+              <div class="mock__bar"><b>סריקה בשער</b><span>שער 4</span></div>
+                <div class="m-scan">
+                  <div class="m-scan__qr"><canvas class="qr" data-seed="4" data-size="126" width="126" height="126"></canvas><span class="m-scan__line"></span></div>
+                  <div class="m-scan__ok"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>כניסה מאושרת</div>
+                </div>
+            </div>
+          </div>
+          <div class="sector-panel" role="tabpanel" id="panel-festival" aria-labelledby="tab-festival" tabindex="0" hidden>
+            <div class="sector-panel__text">
+              <h3>פסטיבלים ואירועים</h3>
+              <p>ניהול התניות, עומסים ובקרת כניסה בזמן אמת.</p>
+              <ul class="sector-panel__list"><li>ניהול התניות</li><li>ניהול עומסים</li><li>בקרת כניסה בזמן אמת</li></ul>
+              <p class="sector-panel__clients"><span>לקוחות מהענף:</span> קומדי בר · אוניברסיטת תל אביב</p>
+            </div>
+            <div class="mock mock--festival" aria-hidden="true">
+              <span class="mock__chip">הדגמה</span>
+              <div class="mock__bar"><b>עומסים בכניסות · עכשיו</b><span>בזמן אמת</span></div>
+                <ul class="m-gates">
+                  <li><span>כניסה ראשית</span><i style="--v:.82"></i></li>
+                  <li><span>כניסה צפונית</span><i style="--v:.46"></i></li>
+                  <li><span>כניסת VIP</span><i style="--v:.22"></i></li>
+                  <li><span>כניסת מנויים</span><i style="--v:.64"></i></li>
+                </ul>
+            </div>
+          </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ============ ADVANTAGES ============ -->
     <section class="section advantages" id="advantages" aria-labelledby="advantages-title">
       <div class="container">
         <header class="section__head reveal">
           <span class="eyebrow">למה SmarTicket</span>
           <h2 class="section__title" id="advantages-title">היתרונות שלנו</h2>
+          <p class="section__sub">שלושת צווארי הבקבוק שראיתם קודם, והפתרון של SmarTicket לכל אחד מהם.</p>
         </header>
-        <div class="adv-grid">
-          <article class="adv reveal">
-            <span class="adv__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><rect x="2" y="4" width="14" height="10" rx="1.5"/><path d="M6 18h6M9 14v4"/><rect x="17" y="8" width="5" height="12" rx="1.2"/></svg>
-            </span>
-            <h3>למכור בכל הערוצים</h3>
-            <p>חנות מקוונת, אפליקציה לנייד ונקודות מכירה בממשק אחיד.</p>
-          </article>
-          <article class="adv reveal">
-            <span class="adv__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
-            </span>
-            <h3>קל ופשוט. מתקדם כשנדרש</h3>
-            <p>חוויית משתמש מהירה ומדויקת בכל מכשיר.</p>
-          </article>
-          <article class="adv reveal">
-            <span class="adv__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="2.5" y="13" width="4" height="6" rx="1.5"/><rect x="17.5" y="13" width="4" height="6" rx="1.5"/><path d="M19.5 19a4 4 0 0 1-4 3H13"/></svg>
-            </span>
-            <h3>תמיכה אנושית 24/7</h3>
-            <p>צוותי תמיכה בזמן אמת שמלווים אתכם לאורך כל האירוע.</p>
-          </article>
-        </div>
+        <ol class="fixes">
+          <li class="fix reveal">
+            <div class="fix__pain">
+              <span class="fix__x" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></span>
+              <p><span class="visually-hidden">במקום: </span><s>מערכות כרטוס מיושנות שמגבילות את המכירות באונליין ובמובייל</s></p>
+            </div>
+            <span class="fix__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>
+            <div class="fix__win">
+              <span class="adv__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="14" height="10" rx="1.5"/><path d="M6 18h6M9 14v4"/><rect x="17" y="8" width="5" height="12" rx="1.2"/></svg></span>
+              <div>
+                <h3>למכור בכל הערוצים</h3>
+                <p>חנות מקוונת, אפליקציה לנייד ונקודות מכירה בממשק אחיד.</p>
+              </div>
+            </div>
+          </li>
+          <li class="fix reveal">
+            <div class="fix__pain">
+              <span class="fix__x" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></span>
+              <p><span class="visually-hidden">במקום: </span><s>חוסר שליטה בזמן אמת על תפוסת אולמות, מנויים והנחות</s></p>
+            </div>
+            <span class="fix__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>
+            <div class="fix__win">
+              <span class="adv__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>
+              <div>
+                <h3>קל ופשוט. מתקדם כשנדרש</h3>
+                <p>חוויית משתמש מהירה ומדויקת בכל מכשיר.</p>
+              </div>
+            </div>
+          </li>
+          <li class="fix reveal">
+            <div class="fix__pain">
+              <span class="fix__x" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></span>
+              <p><span class="visually-hidden">במקום: </span><s>תמיכה טכנית איטית בדיוק ברגע שהאירוע מתחיל</s></p>
+            </div>
+            <span class="fix__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>
+            <div class="fix__win">
+              <span class="adv__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="2.5" y="13" width="4" height="6" rx="1.5"/><rect x="17.5" y="13" width="4" height="6" rx="1.5"/><path d="M19.5 19a4 4 0 0 1-4 3H13"/></svg></span>
+              <div>
+                <h3>תמיכה אנושית 24/7</h3>
+                <p>צוותי תמיכה בזמן אמת שמלווים אתכם לאורך כל האירוע.</p>
+              </div>
+            </div>
+          </li>
+        </ol>
       </div>
     </section>
 
@@ -332,7 +473,8 @@
           </div>
         </div>
 
-        <form class="glass-card contact-form reveal" id="contactForm" novalidate>
+        <div class="demo-ticket reveal">
+        <form class="contact-form" id="contactForm" novalidate>
           <div class="form-grid">
             <div class="field">
               <label for="f-name">שם מלא <span class="req" aria-hidden="true">*</span></label>
@@ -391,6 +533,14 @@
             <p>נציג SmarTicket יחזור אליכם בהקדם לתיאום ההדגמה.</p>
           </div>
         </form>
+        <aside class="demo-ticket__stub" aria-hidden="true">
+          <span class="demo-ticket__kicker">כרטיס כניסה</span>
+          <strong class="demo-ticket__title">הדגמה חיה</strong>
+          <span class="demo-ticket__brand">SmarTicket</span>
+          <canvas class="demo-ticket__qr qr" data-size="116" width="116" height="116"></canvas>
+          <span class="demo-ticket__serial">No. <span id="ticketSerial">DEMO-0001</span></span>
+        </aside>
+        </div>
       </div>
     </section>
   </main>

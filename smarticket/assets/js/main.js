@@ -188,25 +188,136 @@
   /* ---------------------------------------------------------
      Clients ticker – duplicate items for a seamless loop
      --------------------------------------------------------- */
-  const track = $('.ticker__track');
-  if (track) {
+  $$('.ticker__track').forEach((track) => {
     $$('li', track).forEach((li) => {
       const clone = li.cloneNode(true);
       clone.setAttribute('aria-hidden', 'true');
       track.appendChild(clone);
     });
+  });
+
+  /* ---------------------------------------------------------
+     Sectors – accessible tabs with a live product mock-up
+     --------------------------------------------------------- */
+  const tabs = $$('.sector-tab');
+  // deterministic "random" so the seat map looks the same on every visit
+  const seeded = (seed) => () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+
+  const fillSeats = (panel) => {
+    const seats = $$('.m-seats__row i', panel);
+    if (!seats.length) return;
+    const rnd = seeded(7);
+    seats.forEach((seat, i) => {
+      seat.classList.toggle('is-sold', false);
+      seat.classList.toggle('is-sub', false);
+      const r = rnd();
+      const cls = r < 0.2 ? 'is-sub' : r < 0.78 ? 'is-sold' : '';
+      if (!cls) return;
+      if (reducedMotion) seat.classList.add(cls);
+      else setTimeout(() => seat.classList.add(cls), 120 + i * 9);
+    });
+  };
+
+  const activateTab = (tab, focus) => {
+    tabs.forEach((t) => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      const panel = document.getElementById(t.getAttribute('aria-controls'));
+      panel.hidden = !on;
+      panel.classList.toggle('is-live', false);
+    });
+    const panel = document.getElementById(tab.getAttribute('aria-controls'));
+    // two frames later so the bars animate from zero
+    requestAnimationFrame(() => requestAnimationFrame(() => panel.classList.add('is-live')));
+    fillSeats(panel);
+    if (hasGSAP && !reducedMotion) {
+      gsap.fromTo($('.sector-panel__text', panel), { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: 'power3.out' });
+      gsap.fromTo($('.mock', panel), { autoAlpha: 0, x: -24 }, { autoAlpha: 1, x: 0, duration: 0.6, ease: 'power3.out' });
+    }
+    if (focus) tab.focus();
+    if (window.innerWidth < 861) tab.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reducedMotion ? 'auto' : 'smooth' });
+  };
+
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => activateTab(tab));
+    tab.addEventListener('keydown', (e) => {
+      const vertical = window.innerWidth > 860;
+      const next = vertical ? 'ArrowDown' : 'ArrowLeft';   // RTL: left = next
+      const prev = vertical ? 'ArrowUp' : 'ArrowRight';
+      let j = null;
+      if (e.key === next) j = (i + 1) % tabs.length;
+      else if (e.key === prev) j = (i - 1 + tabs.length) % tabs.length;
+      else if (e.key === 'Home') j = 0;
+      else if (e.key === 'End') j = tabs.length - 1;
+      if (j === null) return;
+      e.preventDefault();
+      activateTab(tabs[j], true);
+    });
+  });
+  // animate the first panel once the section is on screen
+  const sectorsEl = $('.sectors');
+  if (sectorsEl && tabs.length) {
+    const firstPanel = document.getElementById(tabs[0].getAttribute('aria-controls'));
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        if (!entries[0].isIntersecting) return;
+        io.disconnect();
+        firstPanel.classList.add('is-live');
+        fillSeats(firstPanel);
+      }, { threshold: 0.3 });
+      io.observe(sectorsEl);
+    } else {
+      firstPanel.classList.add('is-live');
+      fillSeats(firstPanel);
+    }
   }
 
   /* ---------------------------------------------------------
-     Industry cards – cursor spotlight
+     Advantages – strike through each bottleneck as it scrolls in
      --------------------------------------------------------- */
-  $$('.industry-card').forEach((card) => {
-    card.addEventListener('pointermove', (e) => {
-      const r = card.getBoundingClientRect();
-      card.style.setProperty('--mx', `${e.clientX - r.left}px`);
-      card.style.setProperty('--my', `${e.clientY - r.top}px`);
-    });
-  });
+  const fixes = $$('.fix');
+  if (reducedMotion || !('IntersectionObserver' in window)) {
+    fixes.forEach((f) => f.classList.add('is-struck'));
+  } else {
+    const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+      if (en.isIntersecting) { en.target.classList.add('is-struck'); io.unobserve(en.target); }
+    }), { rootMargin: '0px 0px -25% 0px' });
+    fixes.forEach((f) => io.observe(f));
+  }
+
+  /* ---------------------------------------------------------
+     Demo ticket – serial number + decorative QR
+     --------------------------------------------------------- */
+  const serialEl = $('#ticketSerial');
+  const now = new Date();
+  const serial = `DEMO-${String(now.getFullYear()).slice(2)}${String(now.getMonth() + 1).padStart(2, '0')}-${String(Math.floor(Math.random() * 9000) + 1000)}`;
+  if (serialEl) serialEl.textContent = serial;
+
+  // decorative QR-style pattern (not a scannable code)
+  const drawQR = (qr, seed) => {
+    if (!qr.getContext) return;
+    const N = 25;
+    const dpr = Math.min(window.devicePixelRatio || 1, 3);
+    const size = +qr.dataset.size || 116;
+    qr.width = size * dpr; qr.height = size * dpr;
+    const ctx = qr.getContext('2d');
+    const cell = (size * dpr) / N;
+    const rnd = seeded(seed);
+    ctx.fillStyle = '#3A1A43';
+    const finder = (x, y) => {
+      ctx.fillRect(x * cell, y * cell, 7 * cell, 7 * cell);
+      ctx.clearRect((x + 1) * cell, (y + 1) * cell, 5 * cell, 5 * cell);
+      ctx.fillRect((x + 2) * cell, (y + 2) * cell, 3 * cell, 3 * cell);
+    };
+    const inFinder = (x, y) => (x < 8 && y < 8) || (x > N - 9 && y < 8) || (x < 8 && y > N - 9);
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+      if (!inFinder(x, y) && rnd() > 0.52) ctx.fillRect(x * cell, y * cell, Math.ceil(cell), Math.ceil(cell));
+    }
+    finder(0, 0); finder(N - 7, 0); finder(0, N - 7);
+  };
+  const serialSeed = [...serial].reduce((a, c) => a + c.charCodeAt(0), 0) * 97;
+  $$('canvas.qr').forEach((c) => drawQR(c, c.dataset.seed ? +c.dataset.seed * 4099 : serialSeed));
 
   /* ---------------------------------------------------------
      Counters
@@ -214,6 +325,43 @@
   const fmt = (n) => Math.round(n).toLocaleString('en-US');
   const counters = $$('.counter');
   const setFinal = () => counters.forEach((c) => { c.textContent = fmt(+c.dataset.target); });
+
+  // odometer: one rolling 0-9 strip per digit; screen readers get the aria-label
+  const buildOdometer = (el) => {
+    const text = fmt(+el.dataset.target);
+    el.textContent = '';
+    const odo = document.createElement('span');
+    odo.className = 'odo';
+    odo.setAttribute('aria-hidden', 'true');
+    const strips = [];
+    [...text].forEach((ch) => {
+      if (ch < '0' || ch > '9') {
+        const sep = document.createElement('span');
+        sep.className = 'odo__sep';
+        sep.textContent = ch;
+        odo.appendChild(sep);
+        return;
+      }
+      const d = document.createElement('span');
+      d.className = 'odo__d';
+      const strip = document.createElement('span');
+      strip.className = 'odo__strip';
+      for (let k = 0; k <= 9; k++) {
+        const n = document.createElement('span');
+        n.textContent = k;
+        strip.appendChild(n);
+      }
+      d.appendChild(strip);
+      odo.appendChild(d);
+      strips.push({ strip, digit: +ch });
+    });
+    el.appendChild(odo);
+    const sr = document.createElement('span');
+    sr.className = 'visually-hidden';
+    sr.textContent = text;
+    el.appendChild(sr);
+    return strips;
+  };
 
   /* ---------------------------------------------------------
      Contact form
@@ -283,10 +431,16 @@
         }
         const success = $('.form-success', form);
         success.hidden = false;
-        if (hasGSAP && !reducedMotion) gsap.from(success, { autoAlpha: 0, scale: 0.96, duration: 0.6, ease: 'power3.out' });
+        if (hasGSAP && !reducedMotion) {
+          gsap.from(success, { autoAlpha: 0, scale: 0.96, duration: 0.6, ease: 'power3.out' });
+          // the stub tears off the ticket
+          const stub = $('.demo-ticket__stub');
+          if (stub) gsap.to(stub, { y: 60, rotate: -9, autoAlpha: 0, duration: 0.9, ease: 'power2.in', transformOrigin: '100% 0%' });
+        }
         form.reset();
       } catch (_) {
-        alert('אירעה שגיאה בשליחה. אפשר להתקשר אלינו ישירות: 072-2720770');
+        const note = $('.form-note', form);
+        if (note) note.textContent = 'השליחה לא הצליחה. נסו שוב, או התקשרו אלינו ישירות: 072-2720770';
       } finally {
         form.classList.remove('is-loading');
       }
@@ -421,18 +575,17 @@
 
   /* ---- Counters ---- */
   counters.forEach((el) => {
-    const target = +el.dataset.target;
-    const obj = { v: 0 };
+    const strips = buildOdometer(el);
     ScrollTrigger.create({
       trigger: el,
       start: 'top 90%',
       once: true,
-      onEnter: () => gsap.to(obj, {
-        v: target,
-        duration: target > 1000 ? 2.4 : 1.8,
+      onEnter: () => strips.forEach(({ strip, digit }, i) => gsap.to(strip, {
+        yPercent: -10 * digit,
+        duration: 1.4 + i * 0.12,
         ease: 'power3.out',
-        onUpdate: () => { el.textContent = fmt(obj.v); },
-      }),
+        delay: 0.15,
+      })),
     });
   });
 
